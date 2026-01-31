@@ -85,3 +85,53 @@ Open a documentation page:
 http://localhost:3000/en/docs/v1/introduction
 http://localhost:3000/en/docs/v1/getting-started
 ```
+---
+
+## 3. Running Locally with Docker
+
+### Build and start the app
+
+```bash
+docker-compose up --build
+```
+
+- After it starts, open in your browser:
+```
+http://localhost:3000
+```
+- Open documentation pages:
+```
+http://localhost:3000/en/docs/v1/introduction
+http://localhost:3000/en/docs/v1/getting-started
+```
+
+## 4. Incremental Static Regeneration (ISR)
+
+Docs pages are pre-rendered and automatically refreshed every 60 seconds
+without rebuilding the whole app.
+
+In:
+```
+app/[locale]/docs/[version]/[slug]/page.tsx
+
+export const revalidate = 60;
+```
+## 5. Internationalization (i18n)
+
+Supported locales:
+```
+en, es, fr, de
+```
+## Tech Stack
+
+- Next.js (App Router)
+
+- React + TypeScript
+
+- Markdown (gray-matter + react-markdown)
+
+- Tailwind CSS (optional styling)
+
+- Swagger UI React
+
+- Docker & Docker Compose
